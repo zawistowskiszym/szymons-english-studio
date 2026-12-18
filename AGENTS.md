@@ -31,3 +31,5 @@ use the editor.
 
 - Roles live in `public.user_roles` (tutor/student); the first signup becomes tutor via the `handle_new_user` trigger — single-tutor platform.
 - Panel data is read client-side with RLS (`src/routes/panel.tsx`); students may only edit submission fields of homework (DB trigger guard).
+- Booking and billing authorization stays in Cloud RLS and authenticated PostgreSQL functions; requests create lessons only on tutor approval, and schedule writes share a transaction lock to prevent double booking.
+- Google Drive calls run in authenticated tutor-only TanStack server functions through the linked connector; selecting a file stores its link without changing provider sharing permissions.

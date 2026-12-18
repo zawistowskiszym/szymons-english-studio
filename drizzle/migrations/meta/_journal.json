@@ -8,6 +8,27 @@
       "when": 1795451257934,
       "tag": "0000_tutoring_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797614832777,
+      "tag": "0001_lesson_booking_series_and_manual_billing",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797614867614,
+      "tag": "0002_booking_request_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797614916522,
+      "tag": "0003_availability_warsaw_time",
+      "breakpoints": true
     }
   ]
 }

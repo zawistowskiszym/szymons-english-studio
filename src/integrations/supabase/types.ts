@@ -14,6 +14,84 @@ export type Database = {
   }
   public: {
     Tables: {
+      availability_slots: {
+        Row: {
+          created_at: string
+          duration_min: number
+          id: string
+          price_cents: number
+          starts_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          duration_min?: number
+          id?: string
+          price_cents: number
+          starts_at: string
+        }
+        Update: {
+          created_at?: string
+          duration_min?: number
+          id?: string
+          price_cents?: number
+          starts_at?: string
+        }
+        Relationships: []
+      }
+      booking_requests: {
+        Row: {
+          created_at: string
+          id: string
+          lesson_id: string | null
+          resolved_at: string | null
+          slot_id: string
+          status: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          lesson_id?: string | null
+          resolved_at?: string | null
+          slot_id: string
+          status?: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lesson_id?: string | null
+          resolved_at?: string | null
+          slot_id?: string
+          status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_requests_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_requests_slot_id_fkey"
+            columns: ["slot_id"]
+            isOneToOne: false
+            referencedRelation: "availability_slots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_requests_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       homework: {
         Row: {
           created_at: string
@@ -64,29 +142,44 @@ export type Database = {
       }
       lessons: {
         Row: {
+          cancelled_at: string | null
           created_at: string
           duration_min: number
           id: string
+          meet_url: string | null
           notes: string | null
+          paid_at: string | null
+          price_cents: number | null
+          series_id: string | null
           starts_at: string
           student_id: string
           topic: string
         }
         ComputedFields: never
         Insert: {
+          cancelled_at?: string | null
           created_at?: string
           duration_min?: number
           id?: string
+          meet_url?: string | null
           notes?: string | null
+          paid_at?: string | null
+          price_cents?: number | null
+          series_id?: string | null
           starts_at: string
           student_id: string
           topic?: string
         }
         Update: {
+          cancelled_at?: string | null
           created_at?: string
           duration_min?: number
           id?: string
+          meet_url?: string | null
           notes?: string | null
+          paid_at?: string | null
+          price_cents?: number | null
+          series_id?: string | null
           starts_at?: string
           student_id?: string
           topic?: string
@@ -189,12 +282,65 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_availability_slot: {
+        Args: { p_duration: number; p_price_cents: number; p_start: string }
+        Returns: string
+      }
+      billing_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          paid_cents: number
+          student_id: string
+          total_cents: number
+          unpaid_cents: number
+          unpriced_count: number
+        }[]
+      }
+      cancel_booking: { Args: { p_request_id: string }; Returns: undefined }
+      create_lesson_series: {
+        Args: {
+          p_count: number
+          p_duration: number
+          p_meet_url?: string
+          p_price_cents: number
+          p_start: string
+          p_student_id: string
+          p_topic: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      list_booking_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          duration_min: number
+          id: string
+          price_cents: number
+          starts_at: string
+          status: string
+          student_id: string
+        }[]
+      }
+      list_open_slots: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          duration_min: number
+          id: string
+          price_cents: number
+          starts_at: string
+        }[]
+      }
+      request_lesson: { Args: { p_slot_id: string }; Returns: string }
+      review_booking: {
+        Args: { p_accept: boolean; p_request_id: string }
+        Returns: undefined
       }
     }
     Enums: {
